@@ -1,0 +1,9 @@
+Voice synthesis
+Silero v5_6_ru, speaker eugene.
+https://github.com/snakers4/silero-models
+Model license: Attribution-NonCommercial-ShareAlike 4.0 International.
+See LICENSE.txt.
+
+The recordings were synthesized and processed for Vrata Samopoznaniya.
+The gate recording is the voice sample approved on 30 November 2026.
+The main hall music is an original procedural composition created for this project.

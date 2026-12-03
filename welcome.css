@@ -1,0 +1,97 @@
+[hidden]{display:none!important}
+#welcome{
+  box-sizing:border-box;container-type:normal;isolation:isolate;position:relative;overflow:hidden;
+  width:100%;min-width:0;min-height:100svh;margin:0;color:#f6e7bf;text-align:left;
+  display:grid;align-items:center;padding:clamp(54px,10vh,120px) clamp(36px,9vw,170px);
+  background:#100e17;
+}
+#welcome::before,#welcome::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#welcome::before{
+  left:30%;background:url(hall.webp) center 47% / cover no-repeat;
+}
+#welcome::after{
+  background:linear-gradient(90deg,#100e17 7%,#100e17f7 28%,#110d18b5 47%,#120d1608 76%),
+    linear-gradient(0deg,#110c19ad,transparent 26%,transparent 77%,#18101b42);
+}
+.welcome-frame{position:absolute;inset:clamp(12px,2vw,30px);border:1px solid #cfa76142;pointer-events:none}
+.welcome-frame::before,.welcome-frame::after{
+  position:absolute;content:"";width:38px;height:38px;border-color:#d6ad68;border-style:solid;
+}
+.welcome-frame::before{left:-1px;top:-1px;border-width:2px 0 0 2px}
+.welcome-frame::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.welcome-copy{max-width:40rem}
+.welcome-author{display:block;font:small-caps 1.08rem Georgia,serif;letter-spacing:.1em;color:#e1c99e}
+#welcome h1{margin:.36em 0 .27em;font:normal clamp(3.8rem,7.5vw,8.3rem)/.94 Georgia,serif;letter-spacing:-.055em;color:#ffedc5;text-shadow:0 3px 30px #160e17}
+#welcome h1 em{display:block;font-size:.67em;font-weight:normal;letter-spacing:-.045em;color:#e9c581}
+.welcome-rule{display:flex;align-items:center;gap:10px;margin:26px 0;color:#ebbd70}
+.welcome-rule::before{content:"";width:6px;height:6px;background:currentColor;transform:rotate(45deg)}
+.welcome-rule::after{content:"";height:1px;width:112px;background:linear-gradient(90deg,#d5a963,transparent)}
+#welcome p{max-width:27ch;margin:0 0 30px;font:1.18rem/1.5 Georgia,serif;color:#efdfc8}
+#begin{min-height:52px;padding:12px 42px;color:#34200d;border:1px solid #ffe1a5;border-radius:3px;font:1.12rem Georgia,serif;
+ background:linear-gradient(115deg,#bf9153,#ffe3a6 46%,#deb36e);box-shadow:inset 0 0 0 3px #56371329,0 4px 26px #0005}
+#begin:hover{filter:brightness(1.08)}
+@media(max-width:680px){
+ #welcome{align-items:end;padding:45px clamp(32px,8vw,60px) max(52px,9svh)}
+ #welcome::before{left:0;background-position:center 39%}
+ #welcome::after{background:linear-gradient(0deg,#100d17 2%,#130e1af0 26%,#18111ca6 51%,#15101b08 80%)}
+ #welcome h1{font-size:clamp(3.6rem,15vw,6rem)}
+ .welcome-rule{margin:19px 0}
+ #welcome p{font-size:1.04rem;margin-bottom:24px}
+}
+#welcome::before{filter:saturate(.82) hue-rotate(-9deg)}
+.celestial-seal{
+ position:absolute;pointer-events:none;left:71%;top:45%;width:min(43vw,68svh,680px);aspect-ratio:1;
+ transform:translate(-50%,-50%);
+ filter:drop-shadow(0 0 24px #6d48bc99);
+}
+.celestial-seal::before{
+ content:"";position:absolute;inset:0;
+ background:url(celestial-seal.webp) center/contain no-repeat;
+}
+@media(prefers-reduced-motion:no-preference){
+ .celestial-seal::before{animation:seal-turn 48s linear infinite}
+}
+@keyframes seal-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.celestial-seal::after{
+ content:"";position:absolute;inset:35%;border-radius:50%;
+ background:radial-gradient(circle,#f2f6ffbb, #9d9ffb77 8%,#8874db33 23%,transparent 67%);
+ animation:seal-light 5s ease-in-out infinite alternate;
+}
+@keyframes seal-light{from{opacity:.28;transform:scale(.72)}to{opacity:1;transform:scale(1.28)}}
+.welcome-copy{position:relative}
+.welcome-genre{font:italic 1.2rem/1.4 Georgia,serif;color:#e2c8ef}
+@media(max-width:680px){
+ .celestial-seal{left:50%;top:0;transform:translateX(-50%);width:min(75vw,40svh)}
+ #welcome{padding-top:max(45px,38svh)}
+}
+@media(prefers-reduced-motion:reduce){.celestial-seal::after{animation:none}}
+#welcome{grid-template-rows:1fr auto;row-gap:24px;padding-bottom:max(32px,5svh,env(safe-area-inset-bottom))}
+#welcome #channels{width:min(100%,34rem);grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+@media(max-width:680px){
+ #welcome #channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.audio-tools{margin:9px auto 12px}
+.voice-actions{display:flex;justify-content:center;gap:9px;align-items:center}
+.sound-control{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:#d6b77e;cursor:pointer}
+.sound-control:hover{color:#ffe5ab;border-color:#b58d5655;background:#d9b7750a}
+.sound-control:active{background:#d9b7751a}
+.sound-icon{position:relative;display:block;width:25px;height:24px}
+.sound-icon::before{content:"";position:absolute;left:1px;top:9px;width:6px;height:8px;border-radius:1px;background:currentColor}
+.sound-icon::after{content:"";position:absolute;left:6px;top:5px;width:9px;height:16px;background:currentColor;clip-path:polygon(0 30%,100% 0,100% 100%,0 70%)}
+.sound-wave{position:absolute;left:16px;top:5px;width:8px;height:16px;border:1.5px solid currentColor;border-left:0;border-radius:0 100% 100% 0}
+.sound-control[aria-pressed=false] .sound-wave{left:2px;top:12px;width:23px;height:1.5px;border:0;border-radius:0;background:currentColor;transform:rotate(-45deg)}
+.play-icon{display:block;margin-left:3px;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid currentColor}
+.transcript{margin-top:2px;text-align:center}
+.transcript summary{display:inline-flex;align-items:center;min-height:40px;color:#c4ac83;font:1rem Georgia,serif;cursor:pointer;list-style:none;text-underline-offset:4px}
+.transcript summary::-webkit-details-marker{display:none}
+.transcript summary:hover,.transcript[open] summary{color:#ffe5ab;text-decoration:underline}
+.narration,#welcome p.narration{max-width:48ch;margin:8px auto 15px;font:1rem/1.5 Georgia,serif;color:#e4d1b4}
+.audio-status,#welcome p.audio-status{max-width:48ch;margin:8px auto;font:1rem/1.45 Georgia,serif;color:#f5cf94}
+#welcome .audio-tools{margin-left:0}
+#welcome .voice-actions{justify-content:flex-start}
+#welcome .transcript{text-align:left}
+#welcome p.narration,#welcome p.audio-status{margin-left:0}
+@media(max-width:680px){#welcome p.narration{max-width:31ch}}
+
+#dragon-art{z-index:0}
+@media(prefers-reduced-motion:reduce){#dragon-art{display:none}}
